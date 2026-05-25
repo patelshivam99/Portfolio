@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:wght@400..900&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0f1418;
+  --color-foreground: #f0f2f5;
+
+  --color-card: #141a1f;
+
+  --color-primary: #20b2a6;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #1f2830;
+  --color-secondary-foreground: #20b2a6;
+
+  --color-muted: #252e37;
+  --color-muted-foreground: #7a8491;
+
+  --color-border: #242b32;
+
+  --radius: 0.75rem;
+
+  --color-highlight: #f5a623;
+  --color-surface: #1a2329;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Inter", sans-serif;
+  }
+
+  .font-serif {
+    font-family: "Playfair Display", serif;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(26, 35, 41, 0.5);
+
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+
+    border: 1px solid rgba(36, 43, 50, 0.5);
+  }
+
+  .glass-strong {
+    background: rgba(26, 35, 41, 0.8);
+
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+
+    border: 1px solid rgba(36, 43, 50, 0.6);
+  }
+
+  .animated-border:hover {
+    background: rgba(38, 196, 184, 0.15);
+
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+
+    box-shadow: 0 0 20px rgba(38, 196, 184, 0.2);
+  }
+
+  .timeline-glow {
+    box-shadow:
+      0 0 40px rgba(32,178,166,0.35),
+      0 0 80px rgba(32,178,166,0.25);
+  }
+}
+
+@layer utilities {
+
+  /* Fade */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+      filter: blur(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  /* Floating */
+  @keyframes float {
+    0%,100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Background particles */
+  @keyframes slow-drift {
+    0%,100% {
+      transform: translate(0,0);
+    }
+
+    25% {
+      transform: translate(20px,-30px);
+    }
+
+    50% {
+      transform: translate(-15px,-20px);
+    }
+
+    75% {
+      transform: translate(30px,10px);
+    }
+  }
+
+  /* Marquee */
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Animated border */
+  @keyframes animated-border {
+    from {
+      stroke-dashoffset: 400;
+    }
+
+    to {
+      stroke-dashoffset: -550;
+    }
+  }
+
+  .group:hover .animated-border-path {
+    animation: animated-border 1.5s linear infinite;
+  }
+
+  .animate-fade-in {
+    animation: fade-in .8s ease-out both;
+  }
+
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+
+  .animate-slow-drift {
+    animation: slow-drift 15s ease-in-out infinite;
+  }
+
+  .animation-delay-100 { animation-delay:100ms; }
+  .animation-delay-200 { animation-delay:200ms; }
+  .animation-delay-300 { animation-delay:300ms; }
+  .animation-delay-400 { animation-delay:400ms; }
+  .animation-delay-500 { animation-delay:500ms; }
+  .animation-delay-600 { animation-delay:600ms; }
+  .animation-delay-800 { animation-delay:800ms; }
+}
